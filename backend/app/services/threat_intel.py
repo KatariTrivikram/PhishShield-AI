@@ -2,14 +2,18 @@ import os
 import httpx
 from typing import Dict, Any
 
-SAFE_BROWSING_API_KEY = os.getenv("SAFE_BROWSING_API_KEY")
+import logging
+from dotenv import load_dotenv
+
+load_dotenv()
+GOOGLE_SAFE_BROWSING_API_KEY = os.getenv("GOOGLE_SAFE_BROWSING_API_KEY")
 VIRUSTOTAL_API_KEY = os.getenv("VIRUSTOTAL_API_KEY")
 
 async def check_safe_browsing(url: str) -> str:
-    if not SAFE_BROWSING_API_KEY:
+    if not GOOGLE_SAFE_BROWSING_API_KEY:
         return "unknown"
     
-    api_url = f"https://safebrowsing.googleapis.com/v4/threatMatches:find?key={SAFE_BROWSING_API_KEY}"
+    api_url = f"https://safebrowsing.googleapis.com/v4/threatMatches:find?key={GOOGLE_SAFE_BROWSING_API_KEY}"
     payload = {
         "client": {"clientId": "phishshield-ai", "clientVersion": "1.0"},
         "threatInfo": {
