@@ -1,0 +1,16 @@
+{
+  "name": "phishshield-ai-blockchain",
+  "version": "1.0.0",
+  "description": "Smart contracts for PhishShield AI",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx hardhat test",
+    "compile": "npx hardhat compile"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.2"
+  }
+}
