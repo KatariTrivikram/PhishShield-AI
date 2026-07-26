@@ -6,12 +6,25 @@ from fastapi.responses import JSONResponse
 
 logger = logging.getLogger(__name__)
 
+from contextlib import asynccontextmanager
+from app.api import analyze, reports
+from app.services.detection_engine import engine
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Loading ML Model...")
+    engine.load_model()
+    yield
+
 app = FastAPI(
     title="PhishShield AI Backend",
     description="Core detection engine and APIs",
     version="0.1.0",
+    lifespan=lifespan
 )
 
+app.include_router(analyze.router, prefix="/api/v1")
+app.include_router(reports.router, prefix="/api/v1")
 # Restrictive CORS setup
 origins = [
     "http://localhost:5173", # Local dev portal
