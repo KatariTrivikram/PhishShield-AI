@@ -45,7 +45,7 @@ def test_analyze_urls():
         assert res1.status_code == 200
         data1 = res1.json()
         assert data1["cached"] == False
-        assert "risk_score" in data1
+        assert "combined_risk_score" in data1
         
         # Second request to the same URL should be cached
         res2 = client.post("/api/v1/analyze", json={"url": first_url})
