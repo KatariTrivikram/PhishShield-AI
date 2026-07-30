@@ -1,7 +1,6 @@
 import os
 import sys
 import joblib
-import pandas as pd
 from typing import Dict, Any
 
 # Append ml/src to sys.path to reuse features.py cleanly without duplicating code.
@@ -44,13 +43,16 @@ class DetectionEngine:
                 "model_version": self.version
             }
 
-        # Convert to DataFrame to ensure correct order
-        df_features = pd.DataFrame([features_dict], columns=self.feature_names)
-        
-        # Some missing features might be NaN if the extraction failed, fill with 0
-        df_features = df_features.fillna(0)
+        # Convert to 2D list to ensure correct order (bypassing pandas DLL block)
+        feature_values = []
+        for name in self.feature_names:
+            val = features_dict.get(name, 0.0)
+            if val is None or str(val).lower() == 'nan':
+                val = 0.0
+            feature_values.append(float(val))
 
-        prob = float(self.model.predict_proba(df_features)[0][1])
+        # Pass as a 2D array (list of lists)
+        prob = float(self.model.predict_proba([feature_values])[0][1])
         
         verdict = "safe"
         if prob > 0.7:
@@ -62,13 +64,18 @@ class DetectionEngine:
         top_factors = []
         if hasattr(self.model, "feature_importances_"):
             importances = self.model.feature_importances_
-            weighted_features = df_features.iloc[0].values * importances
-            top_indices = weighted_features.argsort()[::-1][:3]
+            
+            # Calculate weighted features using raw lists
+            weighted_features = [val * imp for val, imp in zip(feature_values, importances)]
+            
+            # Sort indices by weighted value descending
+            top_indices = sorted(range(len(weighted_features)), key=lambda i: weighted_features[i], reverse=True)[:3]
+            
             for idx in top_indices:
                 if weighted_features[idx] > 0:
                     top_factors.append({
                         "feature": self.feature_names[idx],
-                        "value": float(features_dict.get(self.feature_names[idx], 0.0))
+                        "value": float(feature_values[idx])
                     })
 
         return {
