@@ -20,7 +20,10 @@ def normalize_url(url: str) -> str:
         elif netloc.endswith(':443') and parsed.scheme == 'https':
             netloc = netloc[:-4]
             
-        return f"{parsed.scheme}://{netloc}{parsed.path}"
+        key = f"{parsed.scheme}://{netloc}{parsed.path}"
+        if parsed.query:
+            key += f"?{parsed.query}"
+        return key
     except Exception:
         return url
 
