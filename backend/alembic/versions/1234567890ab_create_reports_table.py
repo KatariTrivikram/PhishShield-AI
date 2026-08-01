@@ -24,7 +24,7 @@ def upgrade() -> None:
         sa.Column('reporter_contact', sa.String(), nullable=True),
         sa.Column('risk_score', sa.Float(), nullable=True),
         sa.Column('status', sa.String(), nullable=True),
-        sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=True),
+        sa.Column('created_at', sa.DateTime(timezone=True), nullable=True),
         sa.Column('blockchain_tx_hash', sa.String(), nullable=True),
         sa.PrimaryKeyConstraint('id')
     )
