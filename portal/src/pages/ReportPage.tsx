@@ -122,17 +122,17 @@ export default function ReportPage() {
 
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Indicator Type</label>
+                <label className="block text-sm font-medium text-slate-200 mb-2">Indicator Type</label>
                 <div className="grid grid-cols-3 gap-2">
                   {['url', 'email', 'wallet'].map(t => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setFormData({...formData, report_type: t})}
-                      className={`py-3 rounded-xl border font-medium text-sm transition-colors capitalize ${
+                      className={`py-3 rounded-xl border font-medium text-sm transition-colors capitalize cursor-pointer ${
                         formData.report_type === t 
-                        ? 'bg-[#2563EB]/20 border-[#2563EB] text-[#2563EB]' 
-                        : 'bg-black/20 border-transparent text-slate-400 hover:bg-white/5'
+                        ? 'bg-[#2563EB] border-[#2563EB] text-white shadow-lg' 
+                        : 'bg-[#1E293B] border-transparent text-slate-300 hover:bg-[#334155] hover:text-white'
                       }`}
                     >
                       {t}
@@ -142,36 +142,36 @@ export default function ReportPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Indicator Value <span className="text-[#EF4444]">*</span></label>
+                <label className="block text-sm font-medium text-slate-200 mb-2">Indicator Value <span className="text-[#EF4444]">*</span></label>
                 <input
                   type="text"
                   required
                   value={formData.url}
                   onChange={(e) => setFormData({...formData, url: e.target.value})}
                   placeholder="https://... or 0x..."
-                  className="w-full px-5 py-4 bg-black/30 border border-white/5 rounded-xl focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] text-white placeholder-slate-600 transition-all font-mono"
+                  className="w-full px-5 py-4 bg-[#1E293B] hover:bg-[#334155] border border-transparent rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-1 focus:ring-[#06B6D4] text-white placeholder-slate-400 transition-all font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Description (Optional)</label>
+                <label className="block text-sm font-medium text-slate-200 mb-2">Description (Optional)</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
                   placeholder="Provide context on how you encountered this threat..."
                   rows={4}
-                  className="w-full px-5 py-4 bg-black/30 border border-white/5 rounded-xl focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] text-white placeholder-slate-600 transition-all resize-none"
+                  className="w-full px-5 py-4 bg-[#1E293B] hover:bg-[#334155] border border-transparent rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-1 focus:ring-[#06B6D4] text-white placeholder-slate-400 transition-all resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">Contact Email (Optional)</label>
+                <label className="block text-sm font-medium text-slate-200 mb-2">Contact Email (Optional)</label>
                 <input
                   type="email"
                   value={formData.reporter_contact}
                   onChange={(e) => setFormData({...formData, reporter_contact: e.target.value})}
                   placeholder="For updates on this report"
-                  className="w-full px-5 py-4 bg-black/30 border border-white/5 rounded-xl focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] text-white placeholder-slate-600 transition-all"
+                  className="w-full px-5 py-4 bg-[#1E293B] hover:bg-[#334155] border border-transparent rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-1 focus:ring-[#06B6D4] text-white placeholder-slate-400 transition-all"
                 />
               </div>
             </div>
@@ -179,7 +179,7 @@ export default function ReportPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 bg-gradient-to-r from-[#2563EB] to-[#EF4444] text-white font-bold rounded-xl hover:from-[#1D4ED8] hover:to-[#DC2626] focus:ring-4 focus:ring-[#2563EB]/30 disabled:opacity-50 transition-all flex justify-center items-center space-x-2"
+              className="w-full py-4 bg-[#2563EB] text-white font-bold rounded-xl hover:bg-[#1D4ED8] focus:ring-4 focus:ring-[#2563EB]/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex justify-center items-center space-x-2 cursor-pointer shadow-lg shadow-[#2563EB]/20"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
