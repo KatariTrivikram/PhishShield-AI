@@ -51,32 +51,32 @@ export default function StatusPage() {
       
       {/* Header */}
       <div className="text-center space-y-4">
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-          Track <span className="text-[#06B6D4]">Status</span>
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+          Track <span className="text-[#3B82F6]">Status</span>
         </h1>
-        <p className="text-lg text-slate-400 max-w-xl mx-auto">
+        <p className="text-lg text-[#CBD5E1] max-w-xl mx-auto">
           Enter your Report ID to check the current investigation status.
         </p>
       </div>
 
       {/* Search Form */}
-      <form onSubmit={handleSearch} className="w-full bg-[#111827]/90 backdrop-blur-xl p-2 rounded-2xl border border-white/10 shadow-2xl">
+      <form onSubmit={handleSearch} className="w-full bg-[#1E293B] backdrop-blur-xl p-2 rounded-2xl border border-[#334155] shadow-2xl">
         <div className="flex flex-col md:flex-row gap-2">
           <div className="flex-1 relative flex items-center">
-            <span className="absolute left-5 font-bold text-[#06B6D4] pointer-events-none">#</span>
+            <span className="absolute left-5 font-bold text-[#3B82F6] pointer-events-none">#</span>
             <input
               type="number"
               required
               value={reportId}
               onChange={(e) => setReportId(e.target.value)}
               placeholder="Report ID (e.g., 1024)"
-              className="w-full pl-10 pr-5 py-4 md:py-3 bg-[#1E293B] hover:bg-[#334155] border border-transparent rounded-xl focus:outline-none focus:border-[#06B6D4] focus:ring-1 focus:ring-[#06B6D4] text-white placeholder-slate-400 transition-all font-mono"
+              className="w-full pl-10 pr-5 py-4 md:py-3 bg-[#0F172A] hover:bg-[#334155] border border-transparent rounded-xl focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6] text-[#CBD5E1] placeholder-[#94A3B8] transition-all font-mono"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-4 md:py-3 bg-[#2563EB] text-white font-semibold rounded-xl hover:bg-[#1D4ED8] focus:ring-4 focus:ring-[#2563EB]/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 min-w-[120px] cursor-pointer"
+            className="px-8 py-4 md:py-3 bg-[#2563EB] text-[#FFFFFF] font-semibold rounded-xl hover:bg-[#1D4ED8] focus:ring-4 focus:ring-[#2563EB]/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center space-x-2 min-w-[120px] cursor-pointer"
           >
             {loading ? (
               <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -111,14 +111,14 @@ export default function StatusPage() {
             key={result.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full bg-[#111827]/80 backdrop-blur-xl rounded-3xl border border-white/10 overflow-hidden shadow-2xl"
+            className="w-full bg-[#1E293B] backdrop-blur-xl rounded-3xl border border-[#334155] overflow-hidden shadow-2xl"
           >
-            <div className="p-6 border-b border-white/5 flex justify-between items-center bg-black/20">
-              <h2 className="text-xl font-bold text-white flex items-center space-x-2">
+            <div className="p-6 border-b border-[#334155] flex justify-between items-center bg-[#0F172A]/50">
+              <h2 className="text-xl font-bold text-[#F8FAFC] flex items-center space-x-2">
                 <span>Report</span>
-                <span className="text-[#06B6D4]">#{result.id}</span>
+                <span className="text-[#3B82F6]">#{result.id}</span>
               </h2>
-              <span className="text-sm text-slate-500 font-mono">
+              <span className="text-sm text-[#94A3B8] font-mono">
                 {new Date(result.created_at).toLocaleString()}
               </span>
             </div>
@@ -145,7 +145,7 @@ export default function StatusPage() {
 
                 {/* Status Text */}
                 <div className="flex-1 flex flex-col justify-center py-2">
-                  <p className="text-sm font-semibold text-slate-500 uppercase tracking-widest mb-1">Current Status</p>
+                  <p className="text-sm font-semibold text-[#94A3B8] uppercase tracking-widest mb-1">Current Status</p>
                   <h3 className={`text-4xl font-black uppercase tracking-tight ${
                     result.status === 'pending' ? 'text-[#F59E0B]' :
                     result.status === 'verified' ? 'text-[#22C55E]' : 'text-[#EF4444]'
@@ -157,22 +157,22 @@ export default function StatusPage() {
 
               {/* Detail Grid */}
               <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-5 bg-black/30 rounded-2xl border border-white/5">
-                  <p className="text-xs text-slate-500 uppercase tracking-widest font-semibold mb-2">Indicator Type</p>
-                  <div className="inline-block bg-white/5 px-3 py-1 rounded-lg">
-                    <p className="font-medium text-[#06B6D4] capitalize">{result.report_type}</p>
+                <div className="p-5 bg-[#0F172A] rounded-2xl border border-[#334155]">
+                  <p className="text-xs text-[#94A3B8] uppercase tracking-widest font-semibold mb-2">Indicator Type</p>
+                  <div className="inline-block bg-[#3B82F6]/10 px-3 py-1 rounded-lg">
+                    <p className="font-medium text-[#3B82F6] capitalize">{result.report_type}</p>
                   </div>
                 </div>
-                <div className="p-5 bg-black/30 rounded-2xl border border-white/5 overflow-hidden">
-                  <p className="text-xs text-slate-500 uppercase tracking-widest font-semibold mb-2">Target Indicator</p>
-                  <p className="font-mono text-sm text-slate-300 truncate" title={result.url}>{result.url}</p>
+                <div className="p-5 bg-[#0F172A] rounded-2xl border border-[#334155] overflow-hidden">
+                  <p className="text-xs text-[#94A3B8] uppercase tracking-widest font-semibold mb-2">Target Indicator</p>
+                  <p className="font-mono text-sm text-[#CBD5E1] truncate" title={result.url}>{result.url}</p>
                 </div>
               </div>
               
               {result.description && (
-                <div className="mt-4 p-5 bg-black/30 rounded-2xl border border-white/5">
-                  <p className="text-xs text-slate-500 uppercase tracking-widest font-semibold mb-2">Description</p>
-                  <p className="text-slate-300 text-sm leading-relaxed">{result.description}</p>
+                <div className="mt-4 p-5 bg-[#0F172A] rounded-2xl border border-[#334155]">
+                  <p className="text-xs text-[#94A3B8] uppercase tracking-widest font-semibold mb-2">Description</p>
+                  <p className="text-[#CBD5E1] text-sm leading-relaxed">{result.description}</p>
                 </div>
               )}
             </div>
