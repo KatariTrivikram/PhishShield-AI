@@ -1,31 +1,45 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
-import { Shield, FileWarning, Search, Activity, Info } from 'lucide-react';
+import { Shield, FileWarning, Search, Activity, Info, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import LookupPage from './pages/LookupPage';
 import ReportPage from './pages/ReportPage';
 import StatusPage from './pages/StatusPage';
+import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 
-function App() {
+function AppContent() {
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-[#CBD5E1] flex flex-col font-sans selection:bg-[#3B82F6] selection:text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-50 flex flex-col font-sans selection:bg-blue-600 selection:text-white transition-colors duration-200">
       {/* Navigation */}
-      <nav className="bg-[#1E293B] border-b border-[#334155] sticky top-0 z-50">
+      <nav className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-3 group">
-            <div className="bg-[#3B82F6]/10 p-2 rounded-xl group-hover:bg-[#3B82F6]/20 transition-colors">
-              <Shield className="w-6 h-6 text-[#3B82F6]" />
+            <div className="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-xl group-hover:bg-blue-200 dark:group-hover:bg-blue-800/40 transition-colors">
+              <Shield className="w-6 h-6 text-blue-600 dark:text-blue-500" />
             </div>
-            <span className="text-xl font-bold tracking-tight text-[#F8FAFC] group-hover:text-[#3B82F6] transition-colors">
-              PhishShield <span className="text-[#3B82F6]">AI</span>
+            <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50 group-hover:text-blue-600 dark:group-hover:text-blue-500 transition-colors">
+              PhishShield <span className="text-blue-600 dark:text-blue-500">AI</span>
             </span>
           </Link>
           
-          <div className="flex space-x-1 sm:space-x-2">
-            <NavLink to="/" icon={<Search className="w-4 h-4" />} text="Lookup" />
-            <NavLink to="/report" icon={<FileWarning className="w-4 h-4" />} text="Report" />
-            <NavLink to="/status" icon={<Activity className="w-4 h-4" />} text="Status" />
+          <div className="flex items-center space-x-2 sm:space-x-4">
+            <div className="hidden sm:flex space-x-1">
+              <NavLink to="/" icon={<Search className="w-4 h-4" />} text="Lookup" />
+              <NavLink to="/report" icon={<FileWarning className="w-4 h-4" />} text="Report" />
+              <NavLink to="/status" icon={<Activity className="w-4 h-4" />} text="Status" />
+            </div>
+            
+            <div className="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
+            
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-label="Toggle Theme"
+            >
+              {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
           </div>
         </div>
       </nav>
@@ -42,25 +56,33 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#1E293B] border-t border-[#334155] py-8 mt-12">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between text-sm text-[#94A3B8]">
+      <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between text-sm text-slate-500 dark:text-slate-400">
           <div className="flex items-center space-x-2 mb-4 md:mb-0">
-            <Shield className="w-5 h-5 text-[#3B82F6]" />
-            <span className="font-semibold text-[#CBD5E1]">PhishShield Security</span>
+            <Shield className="w-5 h-5 text-blue-600 dark:text-blue-500" />
+            <span className="font-semibold text-slate-900 dark:text-slate-300">PhishShield Security</span>
           </div>
           
           <div className="flex space-x-6">
-            <a href="#" className="hover:text-[#F8FAFC] transition-colors flex items-center space-x-1">
+            <a href="#" className="hover:text-slate-900 dark:hover:text-slate-50 transition-colors flex items-center space-x-1">
               <Info className="w-4 h-4" />
               <span>About</span>
             </a>
-            <a href="#" className="hover:text-[#F8FAFC] transition-colors flex items-center space-x-1">
+            <a href="#" className="hover:text-slate-900 dark:hover:text-slate-50 transition-colors flex items-center space-x-1">
               <span>GitHub</span>
             </a>
           </div>
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 
@@ -73,8 +95,8 @@ function NavLink({ to, icon, text }: { to: string, icon: React.ReactNode, text: 
       to={to} 
       className={`flex items-center space-x-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200
         ${isActive 
-          ? 'bg-[#3B82F6]/10 text-[#3B82F6]' 
-          : 'text-[#94A3B8] hover:bg-[#334155] hover:text-[#F8FAFC]'}`}
+          ? 'bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400' 
+          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-50'}`}
     >
       {icon}
       <span className="hidden sm:inline">{text}</span>
@@ -88,12 +110,10 @@ function PageTransition({ children }: { children: React.ReactNode }) {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.2 }}
       className="flex-1 flex flex-col"
     >
       {children}
     </motion.div>
   );
 }
-
-export default App;
