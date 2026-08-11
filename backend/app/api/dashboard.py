@@ -6,6 +6,7 @@ from app.core.database import get_db
 from app.models.db_models import Investigator, Report, Signature
 from app.models.schemas import ReportResponse
 from app.core.deps import get_current_investigator
+from app.services.blockchain import blockchain_service
 
 router = APIRouter()
 
@@ -93,6 +94,13 @@ def approve_report(
         existing_sig.related_report_id = report.id
         
     db.commit()
+    
+    # Submit to blockchain (fail-open)
+    tx_hash = blockchain_service.submit_verification(report.url, "malicious")
+    if tx_hash:
+        report.blockchain_tx_hash = tx_hash
+        db.commit()
+
     return {"message": "Report verified and signature added"}
 
 @router.post("/dashboard/reports/{report_id}/reject")
