@@ -2,7 +2,7 @@ import os
 import json
 import logging
 from web3 import Web3
-from web3.middleware import SignAndSendRawMiddlewareBuilder
+from web3.middleware import construct_sign_and_send_raw_middleware
 from eth_account import Account
 import hashlib
 
@@ -31,7 +31,7 @@ class BlockchainService:
                     abi = artifact["abi"]
 
                 self.account = Account.from_key(self.private_key)
-                self.w3.middleware_onion.inject(SignAndSendRawMiddlewareBuilder.build(self.account), layer=0)
+                self.w3.middleware_onion.add(construct_sign_and_send_raw_middleware(self.account))
                 self.w3.eth.default_account = self.account.address
                 
                 self.contract = self.w3.eth.contract(address=self.contract_address, abi=abi)
