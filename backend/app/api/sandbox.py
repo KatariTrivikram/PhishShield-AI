@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from sqlalchemy.orm import Session
 import json
 from app.core.database import get_db
-from app.models.db_models import SandboxResult, Report
-from app.models.schemas import SandboxRequest, SandboxResultResponse
+from app.models.db_models import SandboxResult, Report, CloakingResult
+from app.models.schemas import SandboxRequest, SandboxResultResponse, CloakingRequest, CloakingResultResponse
 from app.services.sandbox import detonate_url
 
 router = APIRouter()
@@ -52,3 +52,25 @@ def get_sandbox_result(
         raise HTTPException(status_code=404, detail="Sandbox result not found")
         
     return result
+
+@router.post("/sandbox/detect-cloaking", response_model=CloakingResultResponse)
+def detect_cloaking(request: CloakingRequest, db: Session = Depends(get_db)):
+    url = str(request.url)
+    
+    from app.services.cloaking_detector import detect_cloaking as run_detect_cloaking
+    
+    result = run_detect_cloaking(url)
+    
+    db_result = CloakingResult(
+        url=url,
+        cloaking_detected=result["cloaking_detected"],
+        similarity_score=result["similarity_score"],
+        identity_results=json.dumps(result["identity_results"]),
+        difference_reason=result["difference_reason"]
+    )
+    
+    db.add(db_result)
+    db.commit()
+    db.refresh(db_result)
+    
+    return db_result
