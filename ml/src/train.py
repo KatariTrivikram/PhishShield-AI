@@ -2,7 +2,6 @@ import os
 import pandas as pd
 import joblib
 from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 from sklearn.metrics import accuracy_score
 from features import extract_features
@@ -49,25 +48,15 @@ def main():
         X, y, test_size=0.2, random_state=42, stratify=y
     )
 
-    print("Training RandomForest...")
-    rf_model = RandomForestClassifier(n_estimators=300, max_depth=20, random_state=42, n_jobs=-1)
-    rf_model.fit(X_train, y_train)
-    rf_acc = accuracy_score(y_test, rf_model.predict(X_test))
-
     print("Training XGBoost...")
     xgb_model = XGBClassifier(n_estimators=300, max_depth=10, learning_rate=0.05, random_state=42, eval_metric='logloss', n_jobs=-1)
     xgb_model.fit(X_train, y_train)
     xgb_acc = accuracy_score(y_test, xgb_model.predict(X_test))
 
-    print(f"RandomForest Accuracy: {rf_acc:.4f}")
     print(f"XGBoost Accuracy: {xgb_acc:.4f}")
 
-    if xgb_acc >= rf_acc:
-        best_model = xgb_model
-        best_name = "XGBoost"
-    else:
-        best_model = rf_model
-        best_name = "RandomForest"
+    best_model = xgb_model
+    best_name = "XGBoost"
 
     print(f"Selected {best_name} as the primary model.")
 
@@ -81,7 +70,6 @@ def main():
     }
     
     joblib.dump(model_artifact, "models/primary_model.joblib")
-    joblib.dump({'model': rf_model, 'feature_names': list(X.columns)}, "models/rf_model.joblib")
     joblib.dump({'model': xgb_model, 'feature_names': list(X.columns)}, "models/xgb_model.joblib")
 
     # Save test sets for evaluation script

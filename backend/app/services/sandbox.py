@@ -11,12 +11,16 @@ logger = logging.getLogger(__name__)
 CAPTURE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "sandbox_captures")
 os.makedirs(CAPTURE_DIR, exist_ok=True)
 
-def detonate_url(url: str, timeout_ms: int = 15000) -> dict:
+def detonate_url(url: str, timeout_ms: int = 15000, user_agent: str = None) -> dict:
     """
     Visits a URL in an isolated headless browser and captures evidence.
     """
     from urllib.parse import urlparse, urlunparse, quote
     
+    # Default user agent mimics standard Chrome
+    if not user_agent:
+        user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+        
     # Quick validation
     parsed = urlparse(url)
     if parsed.scheme not in ["http", "https"]:
@@ -64,7 +68,7 @@ def detonate_url(url: str, timeout_ms: int = 15000) -> dict:
                 ignore_https_errors=True,
                 java_script_enabled=False, # Restrict JS for safety
                 accept_downloads=False,
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+                user_agent=user_agent
             )
             
             # Prevent downloads strictly

@@ -35,5 +35,19 @@ services:
       - "5173:5173"
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
 
+  sandbox:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.sandbox
+    volumes:
+      - ../backend:/app
+      - ../backend/sandbox_captures:/app/sandbox_captures
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/phishshield
+    depends_on:
+      - db
+    # Required for chromium inside docker
+    ipc: host
+
 volumes:
   postgres_data:

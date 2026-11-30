@@ -1,0 +1,26 @@
+{
+    "paypal": {
+        "hash": "f31bcc6626999923",
+        "legitimate_domains": [
+            "paypal.com",
+            "www.paypal.com",
+            "paypal.com.au",
+            "paypal.co.uk"
+        ]
+    },
+    "gmail": {
+        "hash": "bb6ac4b4cbc1a45a",
+        "legitimate_domains": [
+            "mail.google.com",
+            "accounts.google.com",
+            "gmail.com"
+        ]
+    },
+    "instagram": {
+        "hash": "e13e3ee13c604ec3",
+        "legitimate_domains": [
+            "instagram.com",
+            "www.instagram.com"
+        ]
+    }
+}

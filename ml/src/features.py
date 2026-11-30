@@ -56,19 +56,19 @@ def extract_features(url: str) -> dict:
         
     features = {}
     
-    # Advanced Lexical Features
-    features['url_length'] = len(url)
-    features['domain_length'] = len(domain)
-    features['path_length'] = len(path)
+    # Advanced Lexical Features (Capped to prevent spurious correlations with long legitimate URLs)
+    features['url_length'] = min(len(url), 100)
+    features['domain_length'] = min(len(domain), 50)
+    features['path_length'] = min(len(path), 50)
     
     # Character frequencies
     features['dot_count'] = url.count('.')
     features['hyphen_count'] = url.count('-')
     features['slash_count'] = url.count('/')
-    features['query_count'] = url.count('?')
-    features['equals_count'] = url.count('=')
+    features['query_count'] = min(url.count('?'), 2)
+    features['equals_count'] = min(url.count('='), 3)
     features['underscore_count'] = url.count('_')
-    features['ampersand_count'] = url.count('&')
+    features['ampersand_count'] = min(url.count('&'), 5)
     
     features['digit_ratio'] = sum(c.isdigit() for c in url) / max(1, len(url))
     features['at_symbol'] = 1 if '@' in url else 0

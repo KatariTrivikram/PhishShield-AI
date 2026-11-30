@@ -1,0 +1,10 @@
+INFO:app.services.threat_intel:SAFE_BROWSING_API_KEY loaded: False
+INFO:app.main:Loading ML Model...
+WARNING:app.services.threat_intel:No SAFE_BROWSING_API_KEY found
+INFO:httpx:HTTP Request: GET https://www.virustotal.com/api/v3/urls/aHR0cDovL21hbHdhcmUudGVzdGluZy5nb29nbGUudGVzdC90ZXN0aW5nL21hbHdhcmUvP25vY2FjaGU9MQ "HTTP/1.1 404 Not Found"
+INFO:app.services.threat_intel:GOOGLE_SAFE_BROWSING_API_KEY loaded: True
+INFO:app.main:Loading ML Model...
+INFO:httpx:HTTP Request: POST https://safebrowsing.googleapis.com/v4/threatMatches:find?key=AIzaSyAqR31vakUQ-b4TlOKKF6Zp_XGpGW7yOGo "HTTP/1.1 200 OK"
+INFO:app.services.threat_intel:Safe Browsing response status: 200
+INFO:app.services.threat_intel:Safe Browsing raw response: {'matches': [{'threatType': 'MALWARE', 'platformType': 'ANY_PLATFORM', 'threat': {'url': 'http://malware.testing.google.test/testing/malware/?nocache=2'}, 'cacheDuration': '300s', 'threatEntryType': 'URL'}]}
+INFO:httpx:HTTP Request: GET https://www.virustotal.com/api/v3/urls/aHR0cDovL21hbHdhcmUudGVzdGluZy5nb29nbGUudGVzdC90ZXN0aW5nL21hbHdhcmUvP25vY2FjaGU9Mg "HTTP/1.1 404 Not Found"

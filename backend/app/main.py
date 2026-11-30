@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 logger = logging.getLogger(__name__)
 
 from contextlib import asynccontextmanager
-from app.api import analyze, reports
+from app.api import analyze, reports, auth, dashboard, sandbox
 from app.services.detection_engine import engine
 
 @asynccontextmanager
@@ -23,8 +23,11 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-app.include_router(analyze.router, prefix="/api/v1")
-app.include_router(reports.router, prefix="/api/v1")
+app.include_router(analyze.router, prefix="/api/v1", tags=["Analysis"])
+app.include_router(reports.router, prefix="/api/v1", tags=["Reports"])
+app.include_router(auth.router, prefix="/api/v1", tags=["Authentication"])
+app.include_router(dashboard.router, prefix="/api/v1", tags=["Investigator Dashboard"])
+app.include_router(sandbox.router, prefix="/api/v1", tags=["Sandbox"])
 # Restrictive CORS setup
 origins = [
     "http://localhost:5173", # Local dev portal

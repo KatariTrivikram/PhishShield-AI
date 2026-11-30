@@ -4,7 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import LookupPage from './pages/LookupPage';
 import ReportPage from './pages/ReportPage';
 import StatusPage from './pages/StatusPage';
+import LoginPage from './pages/dashboard/LoginPage';
+import DashboardOverviewPage from './pages/dashboard/DashboardOverviewPage';
+import ReviewQueuePage from './pages/dashboard/ReviewQueuePage';
+import ReportActionPage from './pages/dashboard/ReportActionPage';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { ProtectedRoute } from './components/ProtectedRoute';
 
 function AppContent() {
   const location = useLocation();
@@ -29,6 +35,8 @@ function AppContent() {
               <NavLink to="/" icon={<Search className="w-4 h-4" />} text="Lookup" />
               <NavLink to="/report" icon={<FileWarning className="w-4 h-4" />} text="Report" />
               <NavLink to="/status" icon={<Activity className="w-4 h-4" />} text="Status" />
+              <div className="w-px h-4 bg-slate-200 dark:bg-slate-700 mx-2 self-center hidden sm:block"></div>
+              <NavLink to="/dashboard" icon={<Shield className="w-4 h-4" />} text="Dashboard" />
             </div>
             
             <div className="h-6 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
@@ -51,6 +59,17 @@ function AppContent() {
             <Route path="/" element={<PageTransition><LookupPage /></PageTransition>} />
             <Route path="/report" element={<PageTransition><ReportPage /></PageTransition>} />
             <Route path="/status" element={<PageTransition><StatusPage /></PageTransition>} />
+            
+            <Route path="/dashboard/login" element={<PageTransition><LoginPage /></PageTransition>} />
+            <Route path="/dashboard" element={
+              <ProtectedRoute><PageTransition><DashboardOverviewPage /></PageTransition></ProtectedRoute>
+            } />
+            <Route path="/dashboard/reports" element={
+              <ProtectedRoute><PageTransition><ReviewQueuePage /></PageTransition></ProtectedRoute>
+            } />
+            <Route path="/dashboard/reports/:id" element={
+              <ProtectedRoute><PageTransition><ReportActionPage /></PageTransition></ProtectedRoute>
+            } />
           </Routes>
         </AnimatePresence>
       </main>
@@ -81,7 +100,9 @@ function AppContent() {
 export default function App() {
   return (
     <ThemeProvider>
-      <AppContent />
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

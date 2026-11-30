@@ -1,0 +1,14 @@
+{
+    "paypal": {
+        "filename": "paypal.png",
+        "legitimate_domains": ["paypal.com", "www.paypal.com", "paypal.com.au", "paypal.co.uk"]
+    },
+    "gmail": {
+        "filename": "gmail.png",
+        "legitimate_domains": ["mail.google.com", "accounts.google.com", "gmail.com"]
+    },
+    "instagram": {
+        "filename": "instagram.png",
+        "legitimate_domains": ["instagram.com", "www.instagram.com"]
+    }
+}

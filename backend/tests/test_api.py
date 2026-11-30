@@ -59,10 +59,11 @@ def test_analyze_urls():
             assert res.status_code == 200
             assert "ml_verdict" in res.json()
 
-def test_reports_crud():
+def test_reports_crud_and_auto_analysis():
     with TestClient(app) as client:
+        # 1. Submit high-confidence phishing report
         res = client.post("/api/v1/reports", json={
-            "url": "http://bad-site.com",
+            "url": "http://paypal-update.com/login",
             "report_type": "url",
             "description": "Looks phishy",
             "reporter_contact": "test@test.com"
@@ -72,8 +73,49 @@ def test_reports_crud():
         assert report_data["id"] is not None
         assert report_data["status"] == "pending"
         
-        report_id = report_data["id"]
+        # Check that it auto-analyzed
+        db = TestingSessionLocal()
+        from app.models.db_models import Report, Signature
+        report_row = db.query(Report).filter(Report.id == report_data["id"]).first()
+        assert report_row.risk_score is not None
+        assert report_row.risk_score > 0.95 # should trigger auto-insert
         
-        get_res = client.get(f"/api/v1/reports/{report_id}")
-        assert get_res.status_code == 200
-        assert get_res.json()["url"] == "http://bad-site.com"
+        # Check signature auto-insert
+        sig = db.query(Signature).filter(Signature.related_report_id == report_row.id).first()
+        assert sig is not None
+        assert sig.indicator_type == "url"
+        assert sig.indicator_value == "http://paypal-update.com/login"
+        assert sig.source == "auto_high_confidence"
+        
+        db.close()
+
+def test_analyze_signature_fast_path():
+    with TestClient(app) as client:
+        # Force a signature insert to test fast path
+        db = TestingSessionLocal()
+        from app.models.db_models import Signature
+        db.add(Signature(indicator_type="url", indicator_value="http://fast-path-test.com", verdict="phishing", source="auto_high_confidence", confidence_score=0.99))
+        db.commit()
+        db.close()
+        
+        res = client.post("/api/v1/analyze", json={"url": "http://fast-path-test.com"})
+        data = res.json()
+        assert res.status_code == 200
+        assert data["ml_verdict"] == "phishing"
+        assert data["top_factors"][0]["feature"].startswith("signature match")
+        
+def test_lookup_endpoint():
+    with TestClient(app) as client:
+        # Test URL
+        res_url = client.post("/api/v1/lookup", json={"indicator_type": "url", "value": "https://google.com"})
+        assert res_url.status_code == 200
+        
+        # Test Email
+        res_email = client.post("/api/v1/lookup", json={"indicator_type": "email", "value": "verify@scam.com"})
+        assert res_email.status_code == 200
+        assert res_email.json()["ml_verdict"] == "phishing"
+        
+        # Test Wallet
+        res_wallet = client.post("/api/v1/lookup", json={"indicator_type": "wallet", "value": "0xdeadbeef"})
+        assert res_wallet.status_code == 200
+        assert res_wallet.json()["ml_verdict"] == "phishing"
